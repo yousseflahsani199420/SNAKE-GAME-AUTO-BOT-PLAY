@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok Live Snake - Auto Play</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #1a1a2e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+        #game-container {
+            position: relative;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(0,255,0,0.3);
+        }
+        canvas {
+            border: 3px solid #00ff00;
+            background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 100%);
+            display: block;
+        }
+        #ui-overlay {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            color: #00ff00;
+            font-size: 28px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.9);
+            z-index: 100;
+            text-align: left;
+            line-height: 1.4;
+        }
+        #ui-overlay .win { color: #00ff00; }
+        #ui-overlay .loss { color: #ff0000; }
+        
+        #game-over {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #ff0000;
+            font-size: 50px;
+            font-weight: bold;
+            display: none;
+            text-shadow: 4px 4px 8px rgba(0,0,0,1);
+            z-index: 200;
+            text-align: center;
+        }
+        #game-over span {
+            font-size: 24px;
+            color: #fff;
+            display: block;
+            margin-top: 10px;
+        }
+        .gift-notification {
+            position: absolute;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(45deg, #ff006e, #8338ec);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 16px;
+            animation: slideDown 0.5s ease-out;
+            z-index: 100;
+            white-space: nowrap;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        @keyframes slideDown {
+            from { transform: translateX(-50%) translateY(-100px); opacity: 0; }
+            to { transform: translateX(-50%) translateY(0); opacity: 1; }
+        }
+        #connection-status {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        .connected { 
+            background: #00ff00; 
+            color: #000; 
+            animation: pulse 2s infinite;
+        }
+        .disconnected { background: #ff0000; color: #fff; }
+        
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 5px #00ff00; }
+            50% { box-shadow: 0 0 20px #00ff00, 0 0 40px #00ff00; }
+        }
+        
+        #instructions {
+            color: #666;
+            margin-top: 15px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div id="game-container">
+        <div id="ui-overlay">
+            <div class="win">✅ WINS: <span id="wins">0</span></div>
+            <div class="loss">❌ LOSSES: <span id="losses">0</span></div>
+        </div>
+        <div id="connection-status" class="disconnected">OFFLINE</div>
+        <div id="game-over">
+            GAME OVER
+            <span>Click to restart</span>
+        </div>
+        <div id="gift-notifications"></div>
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        <div id="instructions">🤖 Auto-play bot | Gifts spawn multiple apples</div>
+    </div>
+    
+    <script src="maze.js"></script>
+</body>
+</html>
